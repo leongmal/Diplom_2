@@ -2,7 +2,6 @@ import pytest
 from helper import DataCreateUser
 from user_function import UserFunctions
 from data import DataResponse
-
 import allure
 
 
@@ -21,8 +20,18 @@ class TestCreateUser:
     def test_creating_registered_user(self, created_user):
         token, user_body = created_user
         response = UserFunctions.created_user(user_body)
-        expected_body = DataResponse.CREATING_REGISTERED_USER
+        expected_body = DataResponse.CREATE_REGISTERED_USER
         actual_body = response.json()
+        assert response.status_code == 403
+        assert actual_body == expected_body
 
+
+    @pytest.mark.parametrize('email, password, name',[['', 34567, 'anTon'],['market@yandex.ru', '', 'anTon'],['karlson@yandex.ru', 76543, '']])
+    @allure.title('Создание пользователя с одним пустым полем')
+    def test_create_user_without_field_filled(self, email, password, name):
+        user_body = {"email": email, "password": password, "name": name}
+        response = UserFunctions.created_user(user_body)
+        expected_body = DataResponse.CREATE_USER_WITHOUT_FIELD_FILLED
+        actual_body = response.json()
         assert response.status_code == 403
         assert actual_body == expected_body

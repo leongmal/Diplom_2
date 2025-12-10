@@ -4,12 +4,11 @@ import allure
 
 
 class OrderMethods:
-
     @staticmethod
     @allure.step('Создание заказа')
     def created_order(body, token):
         header = {"Authorization": token}
-        return requests.post(f'{Url.BASE_URL}{Url.CREATED_ORDER}', headers=header, json=body)
+        return requests.post(f'{Url.BASE_URL}{Url.CREATE_ORDER}', headers=header, json=body)
 
     @staticmethod
     @allure.step('Получение заказа пользователя')

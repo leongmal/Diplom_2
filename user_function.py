@@ -16,3 +16,9 @@ class UserFunctions:
     def delete_user(token):
         header = {"Authorization": token}
         return requests.delete(f'{Url.BASE_URL}{Url.DELETE_USER}', headers=header)
+
+
+    @staticmethod
+    @allure.step('Авторизация пользователя')
+    def login_user(body):
+        return requests.post(f'{Url.BASE_URL}{Url.LOGIN_USER}', json=body)
